@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Niyat Somsa — Menyu</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#4D221C;--brown2:#5C2B23;--orange:#E25E2E;--cream:#FDE9D0;--muted:rgba(253,233,208,.62)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--brown);color:var(--cream);font-family:Poppins,system-ui,sans-serif}
+body{min-height:100vh;padding-bottom:110px;overflow-x:hidden}
+.bgp{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgp svg{position:absolute;width:var(--s);left:var(--x);top:var(--y);opacity:var(--o);transform:rotate(var(--r))}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 16px 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:150px}
+.logo svg{width:100%;height:auto;display:block}
+.hint{font-size:12px;color:var(--muted);text-align:right;line-height:1.35}
+.hint b{color:var(--cream);font-weight:600}
+.search{display:block;margin:18px 0 16px;position:relative}
+.search input{width:100%;height:46px;border-radius:23px;border:1.5px solid rgba(253,233,208,.22);background:rgba(253,233,208,.07);
+color:var(--cream);font:500 15px Poppins,sans-serif;padding:0 18px 0 46px;outline:none}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--orange)}
+.search svg{position:absolute;left:17px;top:14px;width:18px;height:18px;stroke:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;background:var(--brown2);border-radius:22px;padding:12px 12px 12px;display:flex;flex-direction:column;overflow:hidden;
+transition:transform .15s}
+.card:active{transform:scale(.98)}
+.card .ph{position:relative;height:118px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.card .ph .bg{position:absolute;width:104px;height:104px;opacity:.9}
+.card .ph img{position:relative;max-width:88%;max-height:112px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.card b{font-size:14px;font-weight:600;line-height:1.25;min-height:36px}
+.card .pr{font-size:14px;font-weight:700;color:var(--cream);margin-top:4px}
+.card .pr small{font-size:11px;font-weight:500;color:var(--muted)}
+.ctl{margin-top:10px;height:38px}
+.add{width:100%;height:38px;border:0;border-radius:19px;background:var(--orange);color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer}
+.step{display:flex;align-items:center;justify-content:space-between;height:38px;border-radius:19px;background:var(--cream);color:var(--brown)}
+.step button{width:38px;height:38px;border:0;background:none;color:var(--brown);font:700 20px Poppins,sans-serif;cursor:pointer}
+.step span{font-weight:700;font-size:15px}
+.badge{position:absolute;top:10px;right:10px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;min-width:24px;height:24px;border-radius:12px;
+display:none;align-items:center;justify-content:center;padding:0 7px;z-index:2}
+.card.in .badge{display:flex}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+background:linear-gradient(to top,var(--brown) 70%,rgba(77,34,28,0));transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.bar.show{transform:none}
+.bar button{width:100%;max-width:528px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;border:0;border-radius:29px;
+background:var(--orange);color:#fff;font:600 16px Poppins,sans-serif;padding:0 8px 0 22px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bar .sum{background:rgba(255,255,255,.18);border-radius:22px;padding:9px 16px;font-weight:700}
+.sheet{position:fixed;inset:0;z-index:9;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;background:var(--cream);color:var(--brown);border-radius:28px 28px 0 0;
+padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet img{display:block;height:130px;margin:0 auto 10px;object-fit:contain}
+.sheet h3{font-size:20px;text-align:center;margin-bottom:14px}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:#fff;margin-bottom:10px}
+.opt .l{font-weight:600}.opt .l small{display:block;font-weight:500;font-size:13px;opacity:.65}
+.opt .step{background:var(--brown);color:var(--cream);width:120px}
+.opt .step button{color:var(--cream)}
+.opt .add{width:120px}
+.sheet .done{width:100%;height:52px;border:0;border-radius:26px;background:var(--brown);color:var(--cream);font:600 16px Poppins,sans-serif;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="bgp" id="bgp"></div>
+<main class="wrap">
+<header>
+<div class="logo" id="logo"></div>
+<div class="hint">Tandirdan<br><b>dasturxoningizgacha</b></div>
+</header>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Qidirish: somsa, bichak, fatir…" autocomplete="off"></label>
+<section class="grid" id="grid"></section>
+</main>
+<div class="bar" id="bar"><button id="go"><span id="cnt">Savat</span><span class="sum" id="sum">0 so'm</span></button></div>
+<div class="sheet" id="sheet"><div class="dim" id="dim"></div><div class="box" id="sbox"></div></div>
+<script>const MENU=[{"id":"p00","name":"Kuyov somsa","price":20000},{"id":"p01","name":"Tomchi somsa","price":12000},{"id":"p02","name":"To'g'rama somsa","price":12000},{"id":"p03","name":"Qiymali somsa","price":8000},{"id":"p04","name":"Domashniy somsa","price":8000},{"id":"p05","name":"Qovurilgan somsa","price":6000},{"id":"p06","name":"Pesochniy go'shtlik","price":8000},{"id":"p07","name":"Pesochniy tovuqlik","price":7000},{"id":"p08","name":"Shokoladli somsa","price":5000},{"id":"p09","name":"Rogalik","price":8000},{"id":"p10","name":"Go'shtli cheburek","price":6000},{"id":"p11","name":"Kotlet","price":6000},{"id":"p12","name":"Qovoqli bichak","price":5000},{"id":"p13","name":"O'tli bichak","price":6000},{"id":"p14","name":"Qovoqli tandir bichak","price":6000},{"id":"p15","name":"O'tli tandir bichak","price":7000},{"id":"p16","name":"So'qoq bichak","variants":[{"id":"p16a","label":"Kichik","price":4000},{"id":"p16b","label":"Katta","price":6000}]},{"id":"p17","name":"O'tli somsa","price":8000},{"id":"p18","name":"Fatir","price":15000},{"id":"p19","name":"Yong'oqli fatir","price":22000},{"id":"p20","name":"Julyen","price":15000},{"id":"p21","name":"Chikken","price":37500,"unit":"0.5 kg","kg":true},{"id":"p22","name":"Baliq","price":75000,"unit":"0.5 kg","kg":true},{"id":"p23","name":"Go'shtli blinchik","price":7000},{"id":"p24","name":"Sgushoniy blinchik","price":6000},{"id":"p25","name":"Tvorojniy blinchik","price":6000},{"id":"p26","name":"Pahlava","price":8000},{"id":"p27","name":"Tvorojniy Niyat","price":7000},{"id":"p28","name":"Tvorojniy malina","price":7000},{"id":"p29","name":"Rafaello","price":7000},{"id":"p30","name":"Avganka","price":6000},{"id":"p31","name":"Olmali pirojniy","price":6000},{"id":"p32","name":"Bananchik","price":6000},{"id":"p33","name":"Medovik","price":8000},{"id":"p34","name":"Spartak","price":8000},{"id":"p35","name":"Napoleon","price":9000}];MENU.forEach((m,i)=>m.img="img/"+String(i).padStart(2,"0")+".webp");</script>
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#4D221C'); tg.setBackgroundColor('#4D221C'); } catch (e) {} }
+const SH=["M0,104 A104,104 0 0 1 104,0 H208 V104 A104,104 0 0 1 104,208 A104,104 0 0 1 0,104 Z","M104,0 C120,0 128,8 146,30 C170,58 196,100 204,150 C208,172 200,186 186,194 C164,206 132,208 104,208 C76,208 44,206 22,194 C8,186 0,172 4,150 C12,100 38,58 62,30 C80,8 88,0 104,0 Z","M42,0 C50,0 56,4 62,6 C90,18 118,18 146,6 C152,4 158,0 166,0 C189,0 208,19 208,42 C208,50 204,56 202,62 C190,90 190,118 202,146 C204,152 208,158 208,166 C208,189 189,208 166,208 C158,208 152,204 146,202 C118,190 90,190 62,202 C56,204 50,208 42,208 C19,208 0,189 0,166 C0,158 4,152 6,146 C18,118 18,90 6,62 C4,56 0,50 0,42 C0,19 19,0 42,0 Z","M104,0 A104,104 0 1 1 104,208 A104,104 0 1 1 104,0 Z"];
+const shape=(i,fill,stroke,cls='')=>`<svg class="${cls}" viewBox="-6 -6 220 220"><path d="${SH[i]}" fill="${fill||'none'}" ${stroke?`stroke="${stroke}" stroke-width="8" stroke-linejoin="round"`:''}/></svg>`;
+document.getElementById('bgp').innerHTML=[[-10,8,120],[82,14,90],[86,48,130],[-8,62,110],[74,84,100],[20,96,70]].map(([x,y,s],i)=>
+shape(i%4,i%3===0?'#E25E2E':null,i%3===0?null:'#E25E2E').replace('<svg',`<svg style="--x:${x}%;--y:${y}%;--s:${s}px;--o:${i%3===0?.08:.16};--r:${i*37}deg"`)).join('');
+const som = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|\u202f|,/g,' ') + " so'm";
+const cart = {};
+try { const h = new URLSearchParams(location.hash.slice(1)).get('c'); if (h) Object.assign(cart, JSON.parse(decodeURIComponent(h))); } catch (e) {}
+const P = {};
+MENU.forEach(m => (m.variants || [m]).forEach(v => P[v.id] = {name: m.name, price: v.price, label: v.label || m.unit || ''}));
+for (const id in cart) if (!P[id] || !(cart[id] > 0)) delete cart[id];
+const qty = m => (m.variants || [m]).reduce((s, v) => s + (cart[v.id] || 0), 0);
+const needsSheet = m => m.variants || m.kg;
+function card(m, i) {
+const n = qty(m), k = i % 4, col = ['#E25E2E', '#E25E2E', '#FDE9D0', '#E25E2E'][k], outline = i % 3 === 1;
+const price = m.variants ? `${som(m.variants[0].price).replace(" so'm", '')} – ${som(m.variants[m.variants.length-1].price)}`
+: som(m.price) + (m.kg ? ` <small>/ ${m.unit}</small>` : '');
+const ctl = (n && !needsSheet(m))
+? `<div class="step"><button data-a="-" data-id="${m.id}">−</button><span>${n}</span><button data-a="+" data-id="${m.id}">+</button></div>`
+: `<button class="add" data-a="${needsSheet(m) ? 'sheet' : '+'}" data-id="${m.id}">${n && needsSheet(m) ? "O'zgartirish" : "+ Qo'shish"}</button>`;
+return `<div class="card${n ? ' in' : ''}" data-id="${m.id}"><span class="badge">${m.kg ? n / 2 + ' kg' : n}</span>
+<div class="ph">${shape((i * 3) % 4, outline ? null : col, outline ? col : null, 'bg').replace('class="bg"', `class="bg" style="opacity:${outline ? .35 : .16}"`)}
+<img src="${m.alt || m.img}" alt="${m.name}" loading="lazy" onerror="if(this.dataset.f)return;this.dataset.f=1;this.style.opacity=0"></div>
+<b>${m.name}</b><span class="pr">${price}</span><div class="ctl">${ctl}</div></div>`;
+}
+function render() {
+const q = document.getElementById('q').value.trim().toLowerCase();
+const list = MENU.map((m, i) => [m, i]).filter(([m]) => !q || m.name.toLowerCase().includes(q));
+document.getElementById('grid').innerHTML = list.length ? list.map(([m, i]) => card(m, i)).join('') : '<p class="empty">Hech narsa topilmadi</p>';
+bar();
+}
+function bar() {
+let c = 0, s = 0;
+for (const id in cart) { c += cart[id]; s += P[id].price * cart[id]; }
+document.getElementById('bar').classList.toggle('show', c > 0);
+document.getElementById('cnt').textContent = `Savatga o'tish · ${c} ta`;
+document.getElementById('sum').textContent = som(s);
+}
+function change(id, d) {
+cart[id] = Math.max(0, Math.min(50, (cart[id] || 0) + d));
+if (!cart[id]) delete cart[id];
+if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+}
+function sheet(m) {
+const opts = m.variants || [{id: m.id, label: m.unit, price: m.price}];
+document.getElementById('sbox').innerHTML = `<img src="${m.alt || m.img}" alt=""><h3>${m.name}</h3>` + opts.map(v => {
+const n = cart[v.id] || 0;
+return `<div class="opt"><span class="l">${v.label}<small>${som(v.price)}</small></span>${n
+? `<div class="step"><button data-s="-" data-id="${v.id}">−</button><span>${n}</span><button data-s="+" data-id="${v.id}">+</button></div>`
+: `<button class="add" data-s="+" data-id="${v.id}">+ Qo'shish</button>`}</div>`;
+}).join('') + `<button class="done" id="done">Tayyor</button>`;
+document.getElementById('sheet').classList.add('open');
+document.getElementById('sbox').onclick = e => {
+const b = e.target.closest('[data-s]');
+if (b) { change(b.dataset.id, b.dataset.s === '+' ? 1 : -1); sheet(m); render(); }
+if (e.target.id === 'done') close();
+};
+}
+const close = () => document.getElementById('sheet').classList.remove('open');
+document.getElementById('dim').onclick = close;
+document.getElementById('grid').onclick = e => {
+const b = e.target.closest('[data-a]'); if (!b) return;
+const m = MENU.find(x => x.id === b.dataset.id);
+if (b.dataset.a === 'sheet') return sheet(m);
+change(m.id, b.dataset.a === '+' ? 1 : -1); render();
+};
+document.getElementById('q').oninput = render;
+document.getElementById('go').onclick = () => {
+if (!Object.keys(cart).length) return;
+if (tg && tg.sendData) tg.sendData(JSON.stringify({v: 1, cart}));
+else alert(JSON.stringify(cart));
+};
+render();
+fetch('/link/').then(r => r.text()).then(t => {
+const i = t.indexOf('const M=['); if (i < 0) return;
+const found = {};
+for (const x of t.slice(i, t.indexOf('];', i)).matchAll(/\["([^"]+)",\s*"[^"]+",\s*"(data:image\/[^"]+)"\]/g)) found[x[1]] = x[2];
+MENU.forEach(m => { if (found[m.name]) m.alt = found[m.name]; });
+const lg = new DOMParser().parseFromString(t, 'text/html').getElementById('logo'); if (lg) { lg.removeAttribute('id'); document.getElementById('logo').innerHTML = lg.outerHTML; }
+render();
+}).catch(() => {});
+</script>
+</body>
+</html>
